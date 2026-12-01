@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ultron AI - Intelligent assistant wrapped in a luminous aurora gradient and glassmorphism interface.">
+    <title>Ultron AI</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="stylesheet" href="style.css?v=5.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Ambient Gradient Orbs for Real Glassmorphism Refraction -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <span class="bg-orb orb-1"></span>
+        <span class="bg-orb orb-2"></span>
+        <span class="bg-orb orb-3"></span>
+    </div>
+
+    <!-- Initial Loading Screen (Logo + Loading Bar) -->
+    <div class="app-loader" id="appLoader" role="status" aria-live="polite" aria-label="Loading Ultron AI">
+        <div class="loader-card">
+            <div class="loader-logo-shell">
+                <div class="loader-orbit"></div>
+                <div class="loader-logo-frame">
+                    <img src="logo.jpg" alt="Ultron AI Logo" class="loader-logo-img">
+                </div>
+            </div>
+            <div class="loader-brand">
+                <span class="loader-title">ULTRON <span class="coral-accent">AI</span></span>
+                <span class="loader-subtitle" id="loaderStatus">Initializing workspace...</span>
+            </div>
+            <div class="loader-progress-wrap">
+                <div class="loader-progress-track">
+                    <div class="loader-progress-fill" id="loaderBarFill"></div>
+                </div>
+                <div class="loader-meta">
+                    <span class="loader-pill">STUDIO CORE</span>
+                    <span class="loader-percent" id="loaderPercent">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Popup (retained for quick onboarding trigger if needed) -->
+    <div class="welcome-popup-overlay" id="welcomePopup">
+        <div class="welcome-popup-content">
+            <div class="popup-icon">
+                <img src="logo.jpg" alt="Ultron AI Logo" class="popup-logo-img">
+            </div>
+            <h2>Welcome to Ultron AI</h2>
+            <p>Experience fast, intelligent AI assistance wrapped in a luminous gradient and glassmorphism workspace.</p>
+            <button id="startChatBtn" class="primary-btn">Start Chatting</button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="welcome-popup-overlay" id="authModal" style="display:none; visibility:hidden; opacity:0;">
+        <div class="welcome-popup-content auth-modal-content">
+            <div class="auth-modal-brand">
+                <img src="logo.jpg" alt="Ultron AI" class="auth-modal-logo">
+                <span>Account Access</span>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabSignIn">Sign In</button>
+                <button class="auth-tab" id="tabSignUp">Sign Up</button>
+            </div>
+            
+            <div id="authErrorBanner" class="auth-error-banner" style="display:none;"></div>
+
+            <form id="signInForm" class="auth-form active">
+                <input type="email" id="signInEmail" class="auth-input" placeholder="Email Address" required>
+                <input type="password" id="signInPassword" class="auth-input" placeholder="Password" required>
+                <button type="submit" class="primary-btn" id="signInBtnSubmit">Sign In</button>
+            </form>
+
+            <form id="signUpForm" class="auth-form" style="display:none;">
+                <input type="text" id="signUpName" class="auth-input" placeholder="Full Name" required>
+                <input type="email" id="signUpEmail" class="auth-input" placeholder="Email Address" required>
+                <input type="password" id="signUpPassword" class="auth-input" placeholder="Password" minlength="6" required>
+                <button type="submit" class="primary-btn" id="signUpBtnSubmit">Sign Up</button>
+            </form>
+            <button id="closeAuthBtn" class="icon-btn close-btn" aria-label="Close Auth Modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar / Navigation (Deep Navy Anchor) -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">
+                    <img src="logo.jpg" alt="Ultron AI Logo" class="brand-logo-img">
+                </div>
+                <div class="brand-copy">
+                    <h1>Ultron AI</h1>
+                    <span class="brand-tag">STUDIO</span>
+                </div>
+            </div>
+            
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span>New Conversation</span>
+            </button>
+
+            <div class="history-header">
+                <span>Recent Chats</span>
+                <span class="history-dot"></span>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- Dynamic Chat History Items -->
+            </div>
+
+            <!-- Profile / Account Card -->
+            <div class="user-glass-card" id="userGlassCard">
+                <div class="user-info-container" id="userInfoBtn">
+                    <div class="user-avatar-wrapper">
+                        <div class="user-avatar" id="userAvatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="status-dot" id="statusDot"></div>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="userNameDisplay">Guest User</span>
+                        <span class="user-role" id="userRoleDisplay">Click to Sign In</span>
+                    </div>
+                </div>
+                <button class="signout-btn" id="logoutBtn" style="display:none;" title="Sign Out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </button>
+                <button class="signin-prompt-btn" id="signInPromptBtn" style="display:flex;" title="Sign In">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Sidebar Mobile Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Chat Area (Warm Cream Canvas + Navy Structural Framing + Coral Accents) -->
+        <main class="chat-main">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-title-container">
+                    <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="header-badge"></div>
+                    <div class="header-title-stack">
+                        <h2 id="chatHeaderTitle">New Chat</h2>
+                        <span class="header-status-label">Active Neural Session</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="shareChatBtn" title="Share Conversation"><i class="fa-solid fa-share-nodes"></i></button>
+                    <button class="icon-btn" id="exportChatBtn" title="Export Chat"><i class="fa-solid fa-download"></i></button>
+                    <button class="icon-btn" id="clearChatBtn" title="Clear Current Chat"><i class="fa-solid fa-broom"></i></button>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-container" id="chatContainer">
+                <div class="message-wrapper ai-message-wrapper">
+                    <div class="message-avatar">
+                        <img src="logo.jpg" alt="Ultron AI" class="ai-avatar-img">
+                    </div>
+                    <div class="message ai-message">
+                        Welcome! I am Ultron AI. How can I assist you today?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area-container">
+                <form class="input-form" id="chatForm">
+                    <div class="input-wrapper">
+                        <textarea id="chatInput" rows="1" placeholder="Ask Ultron AI anything..." aria-label="Message Input"></textarea>
+                    </div>
+                    <button type="submit" class="send-btn" id="sendBtn" aria-label="Send Message" disabled>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div class="footer-text">
+                    Ultron AI • Aurora Glass Edition • Verify critical information
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toastNotification">
+        <i class="fa-solid fa-link"></i>
+        <span id="toastMessage">Link copied to clipboard!</span>
+    </div>
+
+    <!-- Firebase Web SDK & Config -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js?v=9.0"></script>
+</body>
+</html>
